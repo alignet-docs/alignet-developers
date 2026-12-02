@@ -1,43 +1,77 @@
 ---
-title: "Acceso y navegación"
-description: "Ingresa a Command Center y conoce las opciones del menú principal."
-icon: "right-to-bracket"
+title: "Mi cuenta y perfil"
+description: "Consulta tu perfil, cambia tu nombre y color de avatar, y revisa la seguridad y duración de tu sesión."
+icon: "user"
 ---
 
-<div className="pm-cc-guide-rail not-prose"><a href="/command-center/introduccion">← Guía de Command Center</a><span>01 / ACCESO Y NAVEGACIÓN</span></div>
+**Mi cuenta** reúne tu perfil, la personalización del avatar, la verificación en dos pasos y las opciones de sesión.
 
-## Antes de comenzar
+## Abrir el menú de usuario
 
-Necesitas una cuenta habilitada por tu organización. No compartas tu contraseña ni utilices credenciales de otra persona.
+1. Localiza tu avatar y nombre o correo en la parte inferior del menú lateral.
+2. Selecciona esa zona para abrir el menú de usuario.
+3. Despliega **Mi perfil** para consultar el nombre, correo, rol y tipo de organización de la sesión.
 
-## Ingresar
+<Frame>
+  <img src="/images/command-center/guia-2026/cuenta-menu-perfil.png" alt="Menú de usuario con Mi perfil desplegado y datos del contexto de sesión" width="280" />
+</Frame>
 
-1. Abre [Command Center](https://command.alignet.io/login) y verifica el dominio.
-2. Completa **Correo electrónico** y **Contraseña**.
-3. Selecciona **Acceder al Command Center**.
-4. Si aparece una verificación adicional, sigue el procedimiento habilitado para tu cuenta.
+**Mi perfil** muestra un resumen dentro del menú. Para acceder a la página de configuración, selecciona **Mi cuenta**.
 
-La pantalla ofrece **Recuperar acceso** y **Mantener sesión activa**. Evita mantener la sesión en equipos compartidos.
+<Frame>
+  <img src="/images/command-center/guia-2026/cuenta-menu-acceso.png" alt="Opción Mi cuenta dentro del menú de usuario" width="280" />
+</Frame>
 
-<Note>La recuperación de acceso y la verificación adicional no se ejecutaron durante la revisión de esta guía.</Note>
+## Consultar y actualizar tu perfil
 
-## Menú principal
+En **Mi cuenta → Perfil** encontrarás:
 
-| Módulo | Uso |
+| Dato | Qué muestra o permite hacer |
 | --- | --- |
-| Dashboard ejecutivo | Revisar indicadores y gráficos de la operación. |
-| Gestión de entidades | Consultar comercios, adquirentes, facilitadores y gateways. |
-| Catálogos | Consultar marcas, métodos de pago y procesadores. |
-| Transacciones | Buscar operaciones y revisar sus intentos de pago. |
-| Usuarios | Consultar y administrar accesos dentro de tu alcance. |
-| Roles | Revisar los permisos asociados a cada rol. |
+| Nombre | Campo editable con el nombre del perfil. |
+| Correo | Correo de la cuenta. La captura no muestra un control para modificarlo. |
+| Organización activa | Organización del contexto actual y su tipo. |
+| Rol | Rol mostrado para ese contexto. |
 
-El menú lateral incluye **Fijar menú expandido**. La cabecera muestra la ruta del módulo y un control de modo oscuro.
+Para actualizar el nombre:
 
-## Si no encuentras una opción
+1. Modifica el campo **Nombre**.
+2. Revisa el texto ingresado.
+3. Selecciona **Guardar** cuando esté habilitado.
 
-Confirma tu organización y permisos con el administrador. Un módulo ausente o un control deshabilitado no significa necesariamente un error: puede depender del rol, de una selección previa o estar marcado como **Próximamente**.
+![Mi cuenta con el bloque Perfil y las opciones de color de avatar](/images/command-center/guia-2026/cuenta-perfil-avatar.png)
 
-## Compartir evidencias de forma segura
+Usa el campo **Nombre** para identificar tu perfil; no necesitas utilizar tu correo como nombre.
 
-Antes de enviar una captura, oculta nombres, correos, documentos, cuentas bancarias, datos de tarjetas, claves e identificadores reales. No compartas contenidos técnicos de entrada o salida en canales públicos.
+## Cambiar el color del avatar
+
+1. Busca el bloque **Color de avatar**.
+2. Selecciona uno de los colores disponibles: naranja, azul, verde, violeta o rojo.
+3. Selecciona **Guardar color** cuando esté habilitado.
+
+El nombre y el color del avatar tienen botones de guardado separados.
+
+## Revisar la verificación en dos pasos
+
+En **Verificación en dos pasos**, consulta el estado de configuración. El ejemplo muestra **No configurada** y el botón **Configurar ahora (recomendado)**.
+
+Selecciona **Configurar ahora (recomendado)** para comenzar y sigue las indicaciones que presente el sistema.
+
+![Mi cuenta con verificación en dos pasos no configurada y condiciones de sesión](/images/command-center/guia-2026/cuenta-seguridad-sesion.png)
+
+<Note>
+**No configurada** describe el estado mostrado en esta cuenta. No significa que la verificación en dos pasos sea opcional para todos los usuarios. En el alta de usuarios existe una configuración específica de MFA.
+</Note>
+
+## Duración y cierre de sesión
+
+El bloque **Sesión** informa los siguientes límites en la versión capturada:
+
+| Límite | Tiempo indicado |
+| --- | --- |
+| Expiración por inactividad | 30 minutos. |
+| Duración máxima de la sesión | 8 horas. |
+
+Para terminar tu sesión, selecciona **Cerrar sesión** en este bloque. La misma opción está disponible en el menú de usuario de la parte inferior izquierda.
+
+Estos tiempos corresponden al aviso visible en la pantalla; deben contrastarse con la configuración vigente si el sistema muestra otros valores.

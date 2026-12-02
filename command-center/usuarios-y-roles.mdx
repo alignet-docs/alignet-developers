@@ -1,72 +1,216 @@
 ---
-title: "Usuarios y roles"
-description: "Consulta usuarios y verifica los permisos de cada rol antes de asignar accesos."
-icon: "users-gear"
+title: "Usuarios"
+description: "Consulta usuarios, revisa sus accesos y asigna roles e incorpora personas a tu organización."
+icon: "users"
 ---
 
-<div className="pm-cc-guide-rail not-prose"><a href="/command-center/introduccion">← Guía de Command Center</a><span>07 / USUARIOS Y ROLES</span></div>
+En **Administración → Usuarios** puedes consultar y administrar los usuarios de tu organización y su descendencia, dentro del alcance disponible para tu cuenta. La cabecera identifica la organización y su tipo.
 
-## Consultar usuarios
+## Buscar un usuario
 
-1. Abre **Usuarios**.
-2. Busca por nombre o correo.
-3. Filtra por estado, rol, tipo de organización, estado del acceso u organización. **Solo mi organización** limita la consulta.
-4. Verifica organización, rol, estado y seguridad antes de gestionar un acceso.
+1. Abre **Usuarios** desde el menú de Administración.
+2. Escribe el nombre o correo en **Buscar por nombre o correo…**.
+3. Utiliza los filtros **Estado**, **Rol**, **Tipo**, **Acceso** y **Organización** para acotar la consulta.
+4. Activa **Solo mi organización** si necesitas limitar la consulta a tu organización.
+5. Revisa el contador de usuarios y los resultados.
 
-## Preparar una invitación
+![Listado de usuarios con búsqueda, filtros, organización y menú de acciones por fila](/images/command-center/guia-2026/usuarios-listado.png)
 
-Selecciona **Nuevo usuario** para abrir el asistente de cuatro etapas. Los campos con asterisco son obligatorios.
+### Leer el listado
+
+| Columna | Qué revisar |
+| --- | --- |
+| Usuario | Nombre y correo de la persona. |
+| Organización | Organización asociada y su tipo. |
+| Rol | Rol mostrado para el usuario en ese contexto. |
+| Estado | Estado mostrado, por ejemplo Activo. |
+| Seguridad | Indicador de configuración de seguridad. En las capturas aparecen Opcional y Obligatoria · Configurada. |
+| Creado | Referencia temporal de creación. |
+
+Usa **Por página**, **Anterior** y **Siguiente** para recorrer los resultados cuando existan varias páginas. Desde el menú **…** de una fila puedes seleccionar **Ver detalle** o **Copiar correo**.
+
+La etiqueta de seguridad no sustituye al rol ni describe por sí sola sus permisos.
+
+## Consultar el detalle
+
+1. Localiza al usuario.
+2. Abre el menú **…** y selecciona **Ver detalle**.
+3. Revisa la cabecera con nombre, correo e indicadores de estado y seguridad.
+4. Consulta la pestaña **Accesos**.
+
+![Detalle del usuario en la pestaña Accesos, con organización, rol, alcance y vigencia](/images/command-center/guia-2026/usuario-accesos.png)
+
+La pantalla indica **“Solo ves los accesos dentro de tu alcance”**. Por ello, la lista no debe interpretarse como un inventario de todos los accesos que la persona podría tener fuera de tu ámbito.
+
+| Columna | Qué revisar |
+| --- | --- |
+| Organización | Entidad a la que corresponde el acceso. |
+| Rol | Rol asignado a ese acceso. |
+| Áreas | Áreas asociadas cuando se muestran. |
+| Alcance | Cobertura del acceso; el ejemplo muestra 1 organización. |
+| Vence | Vigencia del acceso, como Sin vencimiento. |
+| Estado | Estado de ese acceso. |
+| Acciones | Controles disponibles en la fila, como Editar y Desactivar. |
+
+<Note>
+Distingue el **usuario** de cada **acceso**. La acción **Desactivar** de una fila corresponde a ese acceso; no debe confundirse con una desactivación de toda la cuenta.
+</Note>
+
+## Editar un acceso
+
+En la pestaña **Accesos**, selecciona **Editar** en la fila correspondiente. El panel **Editar acceso** permite revisar organización, rol, alcance, vencimiento y áreas.
+
+### Organización y rol
+
+Verifica que estás modificando el acceso de la organización correcta. Selecciona el rol que corresponda y lee su descripción.
+
+En el ejemplo se muestra **Operator**, cuya ayuda indica: **“Opera los recursos de negocio. No administra usuarios ni roles.”** Esta descripción pertenece a ese rol; no debe extenderse a otros roles sin consultar sus permisos.
+
+### Alcance
+
+Elige la cobertura del acceso:
+
+| Opción | Comportamiento indicado en la pantalla |
+| --- | --- |
+| Toda la descendencia | Aplica a la organización y a todo lo que cuelga de ella. |
+| Organizaciones seleccionadas | Limita el acceso a las organizaciones que elijas. |
+
+![Editar acceso con selección de rol y opciones de alcance organizacional](/images/command-center/guia-2026/usuario-editar-alcance.png)
+
+Si eliges **Organizaciones seleccionadas**, utiliza **Buscar organización…**, revisa el árbol y marca las organizaciones que correspondan. Comprueba el contador de seleccionadas y las etiquetas debajo del árbol. La **×** de una etiqueta permite retirar esa selección.
+
+El mensaje **Sin organizaciones en este nivel** describe ese nivel del árbol; no significa que no exista ninguna organización en la plataforma.
+
+### Vencimiento y áreas
+
+En **Vence**, revisa **Sin vencimiento**. La ayuda describe una fecha opcional en la que el acceso dejará de ser válido.
+
+La sección **Áreas** es opcional. Según la ayuda, cada área suma sus permisos al rol de la persona dentro de esa organización.
+
+![Configuración de vencimiento, áreas y permisos efectivos resultantes de un acceso](/images/command-center/guia-2026/usuario-editar-vencimiento-areas.png)
+
+Si aparece **Esta organización no tiene áreas activas**, no hay áreas disponibles para asignar en ese contexto. Revisa el resumen de permisos y consulta con tu administrador si no coincide con el rol esperado.
+
+### Guardar los cambios
+
+1. Revisa el rol, las organizaciones incluidas, el vencimiento y las áreas.
+2. Selecciona **Guardar** cuando esté habilitado para confirmar la edición.
+3. Si no deseas continuar, utiliza **Cancelar**.
+
+Cuando aparece **No hay cambios para guardar**, el botón **Guardar** está deshabilitado.
+
+## Añadir un usuario
+
+Selecciona **Nuevo usuario** desde el listado. El asistente presenta el proceso como una invitación a una persona, con asignación de acceso y rol.
+
+Las cuatro etapas son:
+
+1. **Datos generales**.
+2. **Organización y rol**.
+3. **Configuración avanzada**.
+4. **Revisión**.
 
 ### 1. Datos generales
 
-Ingresa el **Correo** al que se enviará la invitación y el **Nombre completo** de la persona.
+Completa los dos campos obligatorios:
 
-<Frame caption="Formulario vacío, sin nombres ni correos reales.">
-  ![Primera etapa del formulario de nuevo usuario](/images/command-center/nuevo-usuario.png)
-</Frame>
+| Campo | Qué ingresar |
+| --- | --- |
+| Correo | Correo al que se enviará la invitación. Revisa que corresponda a la persona que recibirá el acceso. |
+| Nombre completo | Nombre completo de la persona invitada. |
+
+![Primer paso de Nuevo usuario con campos obligatorios Correo y Nombre completo](/images/command-center/guia-2026/usuario-nuevo-datos.png)
+
+Selecciona **Siguiente** para continuar con **Organización y rol**. **Anterior** aparece deshabilitado por tratarse del primer paso; el asistente también presenta **Cancelar** en la parte superior.
 
 ### 2. Organización y rol
 
-Selecciona el **Ámbito** del acceso:
+Define dónde tendrá acceso la persona y qué podrá hacer.
 
-- **Entidad externa:** requiere seleccionar un **Adquirente**. Los campos **Facilitador de pago** y **Comercio** son opcionales. La ayuda del facilitador indica que, si se deja vacío, el usuario se crea a nivel del adquirente.
-- **Plataforma Alignet:** corresponde a un usuario interno, sin asociación a una entidad externa. La pantalla indica que el acceso se creará en la organización activa de la plataforma.
+1. Revisa el **Ámbito**. El ejemplo muestra **Entidad externa**, que comprende adquirentes, facilitadores de pago y comercios del ecosistema.
+2. Comprueba el **Adquirente**. En esta sesión está bloqueado y definido por la organización del administrador.
+3. Selecciona el **Facilitador de pago** o el **Comercio** cuando corresponda al destino del acceso.
+4. Verifica la ruta organizacional y el mensaje que indica el nivel donde se creará el acceso.
+5. Selecciona el **Rol** y pulsa **Siguiente**.
 
-Selecciona el **Rol** obligatorio. Consulta las descripciones en [Consultar un rol](#consultar-un-rol) antes de continuar.
+![Organización y rol: ámbito, adquirente y selectores de facilitador y comercio](/images/command-center/guia-2026/usuario-nuevo-organizacion.png)
 
-### 3. Configuración avanzada
+Al seleccionar un comercio, la ruta muestra el destino y el mensaje **El acceso se creará a nivel de comercio**. Comprueba ese resumen y las restricciones de tu sesión antes de continuar.
 
-Esta etapa es opcional. Permite definir el alcance, la vigencia y la autenticación del acceso.
+![Destino seleccionado a nivel de comercio y rol Operator](/images/command-center/guia-2026/usuario-nuevo-destino.png)
 
-| Ajuste | Opciones |
-| --- | --- |
-| Alcance | **Toda la descendencia** incluye la organización y las organizaciones que dependen de ella. **Organizaciones seleccionadas** limita el acceso a las organizaciones elegidas. |
-| Vence | **Sin vencimiento** mantiene el acceso sin una fecha de término. La pantalla ofrece establecer una fecha de vencimiento opcional. |
-| Autenticación y seguridad | **Con MFA (recomendado)** exige configurar una aplicación autenticadora para iniciar sesión. **Sin MFA** permite iniciar sesión sin verificación en dos pasos. |
-
-En la captura revisada estaban seleccionados **Toda la descendencia**, **Sin vencimiento** y **Con MFA**. Revisa estas opciones para el acceso concreto que estás preparando.
-
-### 4. Revisión
-
-El asistente incluye una etapa final de **Revisión**. Su contenido y el control final de envío están pendientes de documentar. Usa **Anterior** y **Siguiente** para recorrer las etapas disponibles.
-
-<Warning>Antes de enviar una invitación, confirma destinatario, organización y rol con el responsable. Asigna únicamente los permisos necesarios.</Warning>
-
-<Note>
-Las capturas del 10 de noviembre de 2026 permiten describir las tres primeras etapas. No se enviaron invitaciones ni se validaron el guardado, la aceptación o la configuración de MFA. También quedan pendientes los campos que aparecen al elegir organizaciones específicas o una fecha de vencimiento.
-</Note>
-
-## Consultar un rol
-
-1. Abre **Roles** y busca por nombre o descripción.
-2. Selecciona **Ver**.
-3. Consulta los permisos agrupados por recurso. Puedes buscar un permiso y contraer los grupos.
+En el selector de esta sesión aparecen estos roles:
 
 | Rol | Descripción mostrada |
 | --- | --- |
-| Admin | Gestiona usuarios y accesos dentro de su alcance. |
-| Operator | Opera recursos de negocio; no administra usuarios ni roles. |
-| Viewer | Consulta información. |
-| Auditor | Consulta información para auditoría. |
+| Operator | Opera los recursos de negocio. No administra usuarios ni roles. |
+| Viewer | Solo consulta información. |
 
-La pantalla indica que los roles base son fijos y no se pueden modificar. Consulta siempre el detalle vigente de permisos antes de asignar uno.
+![Selector de roles disponibles al añadir un usuario](/images/command-center/guia-2026/usuario-nuevo-roles.png)
+
+El catálogo de **Roles** puede mostrar más roles que los disponibles para asignar en este asistente. Consulta la ayuda **¿Por qué no veo algunos roles?** cuando necesites revisar las restricciones mostradas por el sistema.
+
+### 3. Configuración avanzada
+
+Esta etapa permite revisar alcance, vigencia, autenticación y áreas. La pantalla la presenta como opcional; revisa los valores seleccionados antes de continuar.
+
+**Alcance del acceso**
+
+- **Toda la descendencia**: aplica a la organización y a las organizaciones que dependen de ella.
+- **Organizaciones seleccionadas**: limita el acceso a las organizaciones que marques en el árbol. Utiliza el buscador para localizarlas.
+
+![Configuración avanzada con alcance limitado a organizaciones seleccionadas](/images/command-center/guia-2026/usuario-nuevo-alcance.png)
+
+**Vigencia**
+
+Revisa **Sin vencimiento** o configura la fecha de fin cuando corresponda. La ayuda indica que es la fecha en que el acceso dejará de ser válido.
+
+**Autenticación y seguridad**
+
+| Opción | Comportamiento descrito en el asistente |
+| --- | --- |
+| Con MFA (recomendado) | La persona deberá configurar una aplicación autenticadora para iniciar sesión. |
+| Sin MFA | La persona podrá iniciar sesión sin verificación en dos pasos. |
+
+El ejemplo utiliza **Sin MFA**. En la revisión, esa selección aparece como verificación en dos pasos **Opcional**. Elige la configuración que corresponda a la política de tu organización.
+
+![Vigencia, opciones de MFA, áreas y resumen de permisos](/images/command-center/guia-2026/usuario-nuevo-seguridad.png)
+
+**Áreas y permisos**
+
+Las áreas son opcionales y suman sus permisos al rol dentro de esa organización. El ejemplo no tiene áreas activas. Revisa el resumen de permisos efectivos y, si no coincide con lo esperado, confirma la configuración antes de crear el usuario.
+
+Selecciona **Siguiente** para pasar a la revisión.
+
+### 4. Revisión y creación
+
+Comprueba los datos antes de confirmar:
+
+- Correo y nombre de la persona.
+- Ámbito y organización de destino.
+- Rol y áreas.
+- Organizaciones incluidas en el alcance.
+- Vencimiento del acceso.
+- Configuración de verificación en dos pasos.
+
+![Revisión de identidad, destino, rol y áreas antes de crear el usuario](/images/command-center/guia-2026/usuario-nuevo-revision.png)
+
+Usa **Editar** junto al dato que necesites corregir. Cuando la información sea correcta, selecciona **Crear usuario**.
+
+![Revisión de alcance, vigencia y seguridad con botón Crear usuario](/images/command-center/guia-2026/usuario-nuevo-confirmar.png)
+
+<Note>
+El aviso final indica que se enviará una invitación por correo **si la persona aún no tiene cuenta**. Completar los pasos previos no envía por sí solo la invitación.
+</Note>
+
+### Confirmación: persona con cuenta existente
+
+El resultado documentado es **Acceso agregado**. La pantalla confirma que la persona ya tenía cuenta, que se agregó el acceso al comercio con el rol seleccionado y que **no se envió una nueva invitación**.
+
+![Confirmación Acceso agregado para una persona que ya tenía cuenta](/images/command-center/guia-2026/usuario-acceso-agregado.png)
+
+Comprueba el resumen de **Destino**, **Rol**, **Vence** y **Verificación en dos pasos**. Luego puedes elegir:
+
+- **Ver usuario**: consultar el usuario al que se agregó el acceso.
+- **Invitar a otro**: continuar con otra persona.
+- **Volver a la lista**: regresar al listado de usuarios.
