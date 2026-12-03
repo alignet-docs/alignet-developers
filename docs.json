@@ -304,6 +304,7 @@
                           "command-center/acceso",
                           "command-center/dashboard",
                           "command-center/transacciones",
+                          "command-center/payfiles",
                           "command-center/comercios",
                           "command-center/usuarios-y-roles",
                           "command-center/roles"
