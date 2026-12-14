@@ -123,7 +123,7 @@
                                   {
                                     "group": "Google Pay™",
                                     "pages": [
-                                      "introduccion",
+                                      "checkout-web/flex/metodos-de-pago/google-pay/introduccion",
                                       "habilitacion-y-configuracion",
                                       "flujo-de-pago",
                                       "pruebas-y-produccion"
