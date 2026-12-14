@@ -1,0 +1,130 @@
+---
+title: "Flujo de pago"
+description: "Conoce cómo Checkout Web Flex procesa una transacción con Google Pay."
+---
+
+**Google Pay™** utiliza el flujo habitual de Checkout Web Flex. El cliente selecciona una tarjeta, confirma el pago y Pay-me se encarga del procesamiento de la transacción.
+
+## Cómo se procesa un pago
+
+<Steps>
+  <Step title="Inicializa Flex">
+    Tu aplicación inicializa Checkout Web Flex con los datos de la operación.
+  </Step>
+  <Step title="Selecciona Google Pay">
+    El cliente selecciona Google Pay entre los métodos disponibles.
+  </Step>
+  <Step title="Elige una tarjeta">
+    Google Payment Sheet muestra las tarjetas Visa y Mastercard compatibles disponibles en la cuenta de Google del cliente.
+  </Step>
+  <Step title="Confirma el pago">
+    El cliente selecciona una tarjeta y confirma la operación desde Google Payment Sheet.
+  </Step>
+  <Step title="Google Pay genera la información de pago">
+    Google Pay genera de forma segura la información necesaria para continuar con la transacción.
+  </Step>
+  <Step title="Flex continúa el procesamiento">
+    Flex recibe la información de pago y la entrega de forma segura a Pay-me.
+  </Step>
+  <Step title="Procesamos la transacción">
+    Pay-me procesa la credencial `PAN_ONLY`, gestiona 3D Secure y envía la transacción a autorización.
+  </Step>
+  <Step title="Recibe el resultado">
+    Flex devuelve el resultado mediante el flujo habitual de Checkout Web.
+  </Step>
+</Steps>
+
+## Información de pago
+
+Después de que el cliente confirma el pago, Google Pay genera un objeto `PaymentData`.
+
+La información de pago cifrada se encuentra en:
+
+```javascript
+paymentMethodData.tokenizationData.token
+```
+
+<Info>
+  Cuando utilizas Checkout Web Flex, no necesitas extraer, almacenar ni enviar manualmente este token. Flex administra la recepción de `PaymentData` y su entrega segura a Pay-me.
+</Info>
+
+## Procesamiento PAN_ONLY
+
+La integración actual utiliza exclusivamente credenciales `PAN_ONLY`.
+
+```text
+Google Pay
+    ↓
+PAN_ONLY
+    ↓
+3D Secure
+    ↓
+Autorización
+    ↓
+Visa / Mastercard
+```
+
+## Autenticación 3D Secure
+
+Las transacciones `PAN_ONLY` pasan por el flujo 3D Secure soportado por Pay-me.
+
+<CardGroup cols={2}>
+  <Card title="Visa Secure" icon="shield-check">
+    Utilizado para la autenticación de las transacciones Visa.
+  </Card>
+
+  <Card title="Mastercard Identity Check" icon="shield-check">
+    Utilizado para la autenticación de las transacciones Mastercard.
+  </Card>
+</CardGroup>
+
+No necesitas realizar una integración 3D Secure adicional específicamente para Google Pay.
+
+## Resultado de la operación
+
+Google Pay utiliza el mismo flujo de resultados disponible para los demás métodos de pago de Checkout Web Flex.
+
+El resultado se entrega mediante los callbacks configurados durante la inicialización de Flex:
+
+```javascript
+function responseCallback(response) {
+  console.log("Resultado del pago", response);
+}
+
+function trackingCallback(trackdata) {
+  console.log("Evento del flujo", trackdata);
+}
+
+function onErrorCallback(error) {
+  console.log("Error en el proceso", error);
+}
+```
+
+<Warning>
+  No confirmes un pedido únicamente con el resultado recibido en frontend. Confirma el estado de la operación desde tu backend siguiendo el flujo estándar de Checkout Web Flex.
+</Warning>
+
+<Card title="Resultados y cierre" icon="circle-check" href="/pagos-virtuales/checkout-web/resultados-y-cierre">
+  Aprende a interpretar y confirmar el resultado de una operación.
+</Card>
+
+## Qué gestiona cada parte
+
+| Etapa | Tu aplicación | Flex | Google Pay |
+| --- | :-: | :-: | :-: |
+| Inicializar Flex | ✓ |  |  |
+| Mostrar Google Pay |  | ✓ |  |
+| Mostrar tarjetas disponibles |  |  | ✓ |
+| Seleccionar y confirmar la tarjeta |  |  | ✓ |
+| Generar `PaymentData` |  |  | ✓ |
+| Procesar `PAN_ONLY` |  | ✓ |  |
+| Ejecutar 3D Secure |  | ✓ |  |
+| Procesar la autorización |  | ✓ |  |
+| Entregar el resultado |  | ✓ |  |
+| Confirmar la operación | ✓ | ✓ |  |
+
+## Siguiente paso
+
+<Card title="Pruebas y producción" icon="arrow-right" href="/pagos-virtuales/checkout-web/google-pay/pruebas-y-produccion">
+  Valida Google Pay en el ambiente de pruebas antes de habilitarlo en producción.
+</Card>

@@ -116,7 +116,21 @@
                                   "checkout-web/flex/funcionalidad-debito-automatica"
                                 ]
                               },
-                              "pagos/datos-de-prueba"
+                              "pagos/datos-de-prueba",
+                              {
+                                "group": "Métodos de pago",
+                                "pages": [
+                                  {
+                                    "group": "Google Pay™",
+                                    "pages": [
+                                      "introduccion",
+                                      "habilitacion-y-configuracion",
+                                      "flujo-de-pago",
+                                      "pruebas-y-produccion"
+                                    ]
+                                  }
+                                ]
+                              }
                             ]
                           }
                         ]
