@@ -14,8 +14,8 @@ Abre tabla en pantalla completaAbrir
 
 | **Parámetro** | **Tipo** | **Descripción** | **Obligatorio** |
 | :-- | :-- | :-- | :-- |
-| transaction | [Objeto PAYMETransactionData](https://docs.pay-me.com/es/sdk/v3.2/Android/parametros-de-entrada-y-salida-de-pay-me-sdk-andro#PAYMETransactionData) | Contiene información de la transacción | SI |
-| setting | [Objeto PAYMESettingData](https://docs.pay-me.com/es/sdk/v3.2/Android/parametros-de-entrada-y-salida-de-pay-me-sdk-andro#PAYMESettingData) | Contiene información de ajuste del comportamiento del formulario de pago. | NO |
+| transaction | [Objeto PAYMETransactionData](#objeto-paymetransactiondata) | Contiene información de la transacción | SI |
+| setting | [Objeto PAYMESettingData](#objeto-paymesettingdata) | Contiene información de ajuste del comportamiento del formulario de pago. | NO |
 
 #### **Objeto PAYMETransactionData**
 
@@ -68,11 +68,11 @@ Abre tabla en pantalla completaAbrir
 | **Valor - Descripción** |
 | es\_PE Español Perú |
 | walletUserId | String | 15 | Valor para identificar el wallet de un usuario. | NO |
-| paymentMethods | Arrays\[String\] | - | Listado de metodos de pagos que cargará el SDK, en caso de no enviarlo, se utilizará el listado de la configuracion del comercio | NO |
+| paymentMethods | Arrays\[String\] | - | Listado de métodos de pagos que cargará el SDK, en caso de no enviarlo, se utilizará el listado de la configuración del comercio | NO |
 | **Valor - Descripción** |
 | CARD - Tarjetas de Crédito / Débito |
 | YAPE - Pago con yape |
-| CUOTEALO - Pago con Cuotealo BCP |
+| CUOTEALO - Pago con Cuotéalo BCP |
 | QR - Pago con Billeteras Móviles |
 | BANK\_TRANSFER - Pago por Transferencia Bancaria |
 | PAGO\_EFECTIVO - Pago por PagoEfectivo |
@@ -99,7 +99,7 @@ Abre tabla en pantalla completaAbrir
 | success | Boolean | - | Tiene valor **true **si se realizó el proceso correctamente, **false **si ocurrió algún error durante el procesamiento del pago. | SI |
 | resultCode | String | 2 | Código de resultado del procesamiento. | SI |
 | resultMessage | String | 30 | Texto que describe el resultado del procesamiento. | SI |
-| result | [Objeto PAYMETransactionResult](https://docs.pay-me.com/es/sdk/v3.2/Android/parametros-de-entrada-y-salida-de-pay-me-sdk-andro#PAYMETransactionResult) | - | Detalle del resultado de la transacción. | NO |
+| result | [Objeto PAYMETransactionResult](#objeto-paymetransactionresult) | - | Detalle del resultado de la transacción. | NO |
 
 #### Objeto PAYMETransactionResult
 
