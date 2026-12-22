@@ -1,0 +1,92 @@
+---
+title: "Introducción"
+description: "Acepta pagos con Google Pay desde Checkout Web Flex."
+---
+
+**Google Pay™** permite que tus clientes paguen con tarjetas compatibles almacenadas en su cuenta de Google directamente desde **Checkout Web Flex**.
+
+Google Pay se integra como un **método de pago dentro de Flex**, por lo que puedes incorporarlo manteniendo el mismo flujo de integración de Checkout Web.
+
+<CardGroup cols={2}>
+  <Card title="Disponible en Web" icon="globe">
+    Disponible para Checkout Web Flex.
+  </Card>
+
+  <Card title="Visa y Mastercard" icon="credit-card">
+    Procesa tarjetas Visa y Mastercard compatibles con Google Pay.
+  </Card>
+
+  <Card title="Credenciales PAN_ONLY" icon="wallet">
+    La integración actual utiliza credenciales `PAN_ONLY`.
+  </Card>
+
+  <Card title="Autenticación 3D Secure" icon="shield-check">
+    Pay-me gestiona la autenticación 3DS correspondiente antes de procesar la autorización.
+  </Card>
+</CardGroup>
+
+## Cómo funciona Google Pay en Flex
+
+Google Pay forma parte de la experiencia de pago de Flex. El cliente selecciona Google Pay, elige una tarjeta disponible en su cuenta de Google y confirma el pago desde Google Payment Sheet.
+
+<Steps>
+  <Step title="Inicia el pago">
+    Tu aplicación inicializa Checkout Web Flex con los datos de la operación.
+  </Step>
+  <Step title="Selecciona Google Pay">
+    Flex presenta Google Pay cuando el método se encuentra habilitado para el comercio y está disponible para el cliente.
+  </Step>
+  <Step title="Elige una tarjeta">
+    Google Payment Sheet muestra las tarjetas compatibles disponibles en la cuenta de Google del cliente.
+  </Step>
+  <Step title="Confirma el pago">
+    El cliente confirma la tarjeta seleccionada desde Google Payment Sheet.
+  </Step>
+  <Step title="Se procesa la transacción">
+    Pay-me procesa la credencial `PAN_ONLY`, gestiona la autenticación 3D Secure correspondiente y envía la transacción a autorización.
+  </Step>
+  <Step title="Recibe el resultado">
+    Flex devuelve el resultado mediante el flujo habitual de respuesta de Checkout Web.
+  </Step>
+</Steps>
+
+## Disponibilidad y alcance
+
+Google Pay está disponible actualmente en Checkout Web Flex bajo la siguiente configuración:
+
+| Característica | Soporte |
+| --- | --- |
+| Canal | Web |
+| Checkout | Checkout Web Flex |
+| Credencial | `PAN_ONLY` |
+| Redes | Visa y Mastercard |
+| Autenticación | 3D Secure |
+| `CRYPTOGRAM_3DS` | No disponible actualmente |
+
+<Note>
+  La integración actual utiliza exclusivamente `PAN_ONLY`. Las credenciales `CRYPTOGRAM_3DS` y el procesamiento mediante DPAN no forman parte de esta versión.
+</Note>
+
+## Autenticación con 3D Secure
+
+Las transacciones procesadas mediante `PAN_ONLY` utilizan el flujo 3D Secure soportado por Pay-me.
+
+<CardGroup cols={2}>
+  <Card title="Visa Secure" icon="shield-check">
+    Las transacciones Visa utilizan el flujo de autenticación Visa Secure.
+  </Card>
+
+  <Card title="Mastercard Identity Check" icon="shield-check">
+    Las transacciones Mastercard utilizan el flujo de autenticación Mastercard Identity Check.
+  </Card>
+</CardGroup>
+
+Pay-me gestiona la autenticación 3D Secure como parte del procesamiento de las transacciones `PAN_ONLY`. No necesitas realizar una integración 3DS adicional para utilizar Google Pay con Flex.
+
+## Continúa con la configuración
+
+Conoce los requisitos para habilitar Google Pay en tu comercio y la configuración utilizada por Flex.
+
+<Card title="Habilitación y configuración" icon="arrow-right" href="/pagos-virtuales/checkout-web/google-pay/habilitacion-y-configuracion">
+  Revisa los requisitos y la configuración necesaria para utilizar Google Pay.
+</Card>

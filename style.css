@@ -751,3 +751,11 @@ body:has(.ao-demo-intro) #navbar #navbar-transition {
 .dark .pm-cc-guide-rail { border-color: #45484b; }
 .dark .pm-cc-guide-rail a { color: #b2b7bd !important; }
 .dark .pm-cc-guide-rail span { color: #89d0d0; }
+
+/* Command Center guide: rounded images with transparent corners. */
+img[src*="/command-center/guia-2026/"],
+img[src*="%2Fcommand-center%2Fguia-2026%2F"] {
+  border-radius: 18px !important;
+  clip-path: inset(0 round 18px);
+  background: transparent !important;
+}

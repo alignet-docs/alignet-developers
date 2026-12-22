@@ -1,76 +1,125 @@
 ---
-title: "Transacciones"
-description: "Busca operaciones y consulta sus intentos de pago, resultados y trazabilidad."
+title: "Operaciones"
+description: "Busca pedidos, revisa sus intentos de pago y consulta el detalle y la trazabilidad de cada intento."
 icon: "receipt"
 ---
 
-<div className="pm-cc-guide-rail not-prose"><a href="/command-center/introduccion">← Guía de Command Center</a><span>03 / TRANSACCIONES</span></div>
-
-Una **operación o pedido** puede tener varios **intentos de pago**. Consulta el intento específico antes de interpretar su resultado.
+En **Operaciones** puedes consultar pedidos y revisar los intentos de pago asociados. Una operación reúne el contexto del pedido; cada intento tiene su propio identificador, estado y detalle.
 
 ## Buscar una operación
 
-1. Abre **Transacciones**.
-2. En **Buscar por**, selecciona el identificador e ingresa el valor. La opción inicial observada fue **N° pedido**.
-3. Completa **Desde**, **Hasta** y **Estado** si necesitas acotar la consulta.
-4. Pulsa **Buscar**.
-5. Revisa los filtros activos. Quita un criterio o selecciona **Limpiar todos** para ampliar la búsqueda.
+1. Abre **Operaciones** desde el menú lateral.
+2. En el selector de búsqueda, utiliza **N° pedido** e ingresa el número que deseas consultar.
+3. Completa los filtros que necesites: **Período**, **Estado**, **Marca**, **Método** y **Canal**.
+4. Selecciona **Buscar**.
+5. Revisa la cantidad indicada junto a **Resultados de operaciones** y localiza el pedido en la tabla.
 
-<Frame caption="Búsqueda ficticia sin datos reales de clientes ni operaciones.">
-  ![Controles de búsqueda de transacciones con el identificador de ejemplo MANUAL-EJEMPLO-SIN-DATOS](/images/command-center/transacciones-busqueda.png)
-</Frame>
+![Pantalla Operaciones con búsqueda por número de pedido, filtros principales y tabla de resultados](/images/command-center/guia-2026/operaciones-listado.png)
 
-## Filtros avanzados
+El botón **Actualizar**, situado en la parte superior, permite solicitar una actualización de la información. Junto a él aparece la antigüedad de la última actualización.
 
-Abre **Filtros avanzados**, completa los criterios disponibles y pulsa **Aplicar**. **Cancelar** cierra el panel y **Limpiar** restablece sus criterios.
+<Tip>
+Si no encuentras un pedido, revisa el número ingresado y amplía el período o reduce los filtros. La ausencia de resultados en una búsqueda no basta para concluir que el pedido no existe.
+</Tip>
 
-| Grupo | Criterios habilitados observados |
+## Usar Más filtros
+
+Abre **Más filtros** para consultar criterios adicionales. Puedes localizar un criterio mediante **Buscar un filtro…** o desplegar un grupo.
+
+| Grupo | Cómo localizarlo |
 | --- | --- |
-| Organización | Adquirente y código de comercio. |
-| Pago | Método, marca, procesadora, canal, BIN y últimos cuatro dígitos. |
-| Operación | Terminal y observación. La observación requiere coincidencia exacta; el terminal puede faltar en operaciones antiguas. |
-| Identificadores | N° de pedido, ID de operación e ID de transacción. |
+| Organización | Despliega **ORGANIZACIÓN**. |
+| Medio de pago | Despliega **MEDIO DE PAGO**. |
+| Operación | Despliega **OPERACIÓN**. |
+| Identificadores | Despliega **IDENTIFICADORES**. |
+| Peajes | Despliega **PEAJES**. |
 
-<Note>Los campos deshabilitados o marcados como **Próximamente** no están disponibles para filtrar. Su disponibilidad puede cambiar según la versión.</Note>
+![Panel Más filtros con buscador, cinco grupos y acciones Limpiar, Cancelar y Aplicar](/images/command-center/guia-2026/operaciones-mas-filtros.png)
+
+Selecciona **Aplicar** al terminar de configurar los criterios. **Cancelar** permite abandonar la edición del panel. **Limpiar** aparece en el pie del panel; puede estar deshabilitado cuando no hay criterios que limpiar.
 
 ## Leer los resultados
 
-La tabla muestra Fecha, N° pedido, Comercio, Estado, Monto, Método, Marca, Canal e Intentos. Usa **Mostrar u ocultar columnas** para ajustar la vista y **Filas por página**, **Anterior** y **Siguiente** para recorrerla.
+| Columna | Qué consultar |
+| --- | --- |
+| Fecha | Fecha y hora mostradas para la operación. |
+| N° pedido | Referencia del pedido. El icono de copia permite copiar el valor. |
+| Comercio | Nombre del comercio e identificador mostrado debajo. |
+| Estado | Resultado mostrado para la operación. Contrástalo con sus intentos. |
+| Monto | Importe y moneda que presenta la operación. |
+| Método | Medio de pago utilizado. |
+| Marca | Marca del medio de pago, cuando corresponde. |
+| Canal | Canal de origen, como el valor **ecommerce** del ejemplo. |
+| Intentos | Cantidad de intentos asociados al pedido. |
 
-Si no aparecen resultados, verifica fechas, identificador, estado y filtros. Una lista vacía no demuestra que la operación no exista.
+La cabecera incluye indicadores de ordenación en varias columnas. La captura muestra **Fecha** con orden descendente.
 
-## Revisar intentos
+## Desplegar los intentos
 
-### Desplegar la tabla de intentos
+1. Localiza el pedido.
+2. Selecciona la flecha al inicio de su fila.
+3. Revisa la tabla de intentos que aparece debajo.
+4. Vuelve a seleccionar la flecha para contraer la fila.
 
-1. Selecciona **Expandir intentos**, la flecha al inicio de la fila de la operación.
-2. Revisa la tabla que aparece debajo. Muestra número de intento, ID de transacción, método, marca, PAN enmascarado, moneda, monto, fechas, estado, observación, código de autorización y VCI/ECI, cuando están disponibles.
-3. Selecciona **Colapsar intentos** para ocultar la tabla.
+![Operación expandida con la tabla de su intento de pago](/images/command-center/guia-2026/operaciones-intentos.png)
 
-### Consultar el resumen de la operación
+La tabla de intentos presenta **N° intento**, **Id Transacción**, **Método**, **Marca**, **PAN**, **Moneda**, **Monto**, **Fecha registro**, **Estado**, **Observación**, **Cód. Aut.**, **VCI/ECI** y **Fecha estado**.
 
-El panel de la operación es una vista distinta de la tabla desplegable. Presenta pedido, monto, estado, cantidad de intentos autorizados y fallidos, **Historial de intentos**, información del comercio e ID de operación. El control **Copiar ID de operación** permite copiar ese identificador.
+- Usa el **Id Transacción** para distinguir un intento de otro.
+- Revisa juntos **Estado** y **Observación** para entender el resultado presentado.
+- El **PAN** aparece enmascarado: no es el número completo de la tarjeta.
+- Un guion indica que no se muestra un valor; no lo interpretes como cero o como aprobación.
+
+## Consultar el resumen de una operación
+
+El panel de resumen muestra el pedido, el monto, el estado, el comercio y la fecha. También reúne los contadores **Intentos**, **Autorizados** y **Fallidos**.
+
+![Resumen de operación con contadores, historial de intentos e información del comercio](/images/command-center/guia-2026/operacion-resumen.png)
+
+En **Historial de intentos**, revisa el estado, la fecha, el método, la marca y la observación de cada registro. La sección **Información del comercio** presenta nombre comercial, alias, MCC, adquirente y Payment Facilitator cuando existen datos.
+
+## Consultar un intento
+
+Desde **Historial de intentos**, selecciona el intento que deseas revisar. El detalle organiza la información en pestañas. Usa **Volver a operación** para regresar al resumen o **×** para cerrar el panel.
+
+### Pago
+
+Consulta el monto, moneda, método, canal, procesadora y marca. En **Tarjeta** se muestran datos como PAN enmascarado, BIN, últimos cuatro dígitos, tipo de tarjeta, país emisor, emisor, titular y correo, según la información disponible.
+
+![Pestaña Pago del intento con información del pago y datos de tarjeta enmascarados](/images/command-center/guia-2026/intento-pago.png)
+
+### Cliente
+
+La pestaña separa la información en tres bloques:
+
+| Bloque | Información |
+| --- | --- |
+| Customer | Datos del cliente asociados al intento. |
+| Billing | Datos de facturación. |
+| Shipping | Datos de envío. |
+
+![Pestaña Cliente con bloques Customer, Billing y Shipping y datos enmascarados](/images/command-center/guia-2026/intento-cliente.png)
+
+Los bloques pueden mostrar nombre, correo, teléfono y dirección. En el ejemplo, parte de esos datos está enmascarada. No intentes reconstruir la información oculta.
+
+### Trazabilidad
+
+Revisa **Ciclo de vida** para consultar la secuencia de estados y sus fechas. En **Pasos** puedes identificar las etapas registradas, sus cambios de estado, tiempos y duración cuando se muestran.
+
+![Trazabilidad del intento con ciclo de vida y pasos registrados](/images/command-center/guia-2026/intento-trazabilidad.png)
+
+En el ejemplo se observa la secuencia **Registrado → Pendiente → Inválido**. Es el recorrido de ese intento, no una secuencia obligatoria para todos los pagos.
+
+Expande **Entrada** o **Salida** en el paso correspondiente para consultar los datos registrados. El bloque desplegado presenta contenido JSON y un control para copiarlo.
+
+![Entrada de un paso desplegada con datos JSON y botón de copia](/images/command-center/guia-2026/intento-entrada.png)
 
 <Note>
-Las capturas muestran el panel abierto, pero no identifican el control utilizado para abrirlo desde el listado. Ese acceso queda pendiente de confirmar; **Expandir intentos** despliega la tabla y no debe describirse como la apertura de este panel.
+Los datos de entrada y salida sirven para revisar el contexto técnico. No son campos de edición. Antes de compartirlos con soporte, revisa que no incluyan información sensible innecesaria.
 </Note>
 
-### Consultar el detalle de un intento
+## Interpretar el ejemplo
 
-1. Desde **Historial de intentos**, selecciona el intento que deseas revisar.
-2. Consulta sus pestañas según la información disponible.
-3. Usa **Anterior** y **Siguiente** para recorrer los intentos de la misma operación.
-4. Selecciona **Volver a operación** para regresar al resumen o cierra el panel con **✕**. **Copiar ID de transacción** copia el identificador del intento.
+La operación ilustrada tiene **1 intento**, **0 autorizados** y **1 fallido**. El intento figura como **Inválido** y muestra la observación **“Ocurrio un problema interno”**. Usa esa información para identificar el caso y solicitar revisión; la captura por sí sola no determina la causa del problema.
 
-| Pestaña | Contenido observado |
-| --- | --- |
-| Pago | Información del pago, datos de tarjeta cuando existan y resultado con códigos de autorización y respuesta. |
-| Cliente | Secciones Customer, Billing y Shipping. Los bloques sin datos muestran **Sin información**. |
-| Trazabilidad | Ciclo de vida, cambios de estado, pasos de procesamiento, duración e inicio y fin. Algunos pasos ofrecen **Entrada** y **Salida** desplegables. |
-| Técnico | Pestaña visible cuyo contenido está pendiente de documentar. |
-
-Una operación autorizada puede conservar intentos anteriores denegados. Revisa el estado y la observación de cada intento para reconstruir lo ocurrido.
-
-<Warning>
-No compartas datos de clientes, tarjetas, identificadores ni contenidos de Entrada/Salida en documentos públicos. Un intento autorizado no confirma, por sí solo, la liquidación de la operación.
-</Warning>
+No sumes automáticamente los importes de los intentos como si fueran ventas diferentes. Consulta el resultado de cada intento y el contexto de la operación.

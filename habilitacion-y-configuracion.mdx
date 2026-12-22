@@ -1,0 +1,158 @@
+---
+title: "Habilitación y configuración"
+description: "Conoce los requisitos para habilitar Google Pay en Checkout Web Flex."
+---
+
+**Google Pay™** se encuentra integrado en Checkout Web Flex. Para utilizarlo, tu comercio debe tener el método de pago habilitado en Pay-me.
+
+<Note>
+  La integración actual está disponible para Web y admite exclusivamente credenciales `PAN_ONLY` de Visa y Mastercard.
+</Note>
+
+## Requisitos previos
+
+Antes de utilizar Google Pay, asegúrate de contar con:
+
+- Checkout Web Flex integrado.
+- Un comercio activo en Pay-me.
+- Google Pay habilitado como método de pago.
+- Visa y/o Mastercard habilitados para el comercio.
+- Un sitio web servido mediante HTTPS.
+- Una implementación que cumpla con las políticas aplicables de Google Pay.
+
+<Info>
+  Si ya utilizas Checkout Web Flex, no necesitas implementar una integración de pago adicional para procesar Google Pay.
+</Info>
+
+## Habilita Google Pay
+
+<Steps>
+  <Step title="Integra Checkout Web Flex">
+    Completa la integración estándar de Flex y valida que puedas procesar pagos correctamente.
+  </Step>
+  <Step title="Solicita la habilitación">
+    Solicita la activación de Google Pay para el comercio correspondiente.
+  </Step>
+  <Step title="Realiza las pruebas">
+    Valida Google Pay en el ambiente de pruebas antes de solicitar su habilitación en producción.
+  </Step>
+  <Step title="Habilita producción">
+    Una vez completadas las validaciones, solicita la activación del método para el ambiente de producción.
+  </Step>
+</Steps>
+
+## Configuración administrada por Flex
+
+Checkout Web Flex administra la configuración necesaria para comunicarse con Google Pay.
+
+<CardGroup cols={2}>
+  <Card title="Disponibilidad" icon="circle-check">
+    Flex determina cuándo Google Pay se encuentra disponible para el cliente.
+  </Card>
+
+  <Card title="Métodos admitidos" icon="credit-card">
+    Flex configura las credenciales y marcas soportadas por Pay-me.
+  </Card>
+
+  <Card title="Gateway" icon="building-columns">
+    Flex administra la identificación de Pay-me como gateway.
+  </Card>
+
+  <Card title="Procesamiento" icon="shield-check">
+    Pay-me procesa de forma segura la información proporcionada por Google Pay.
+  </Card>
+</CardGroup>
+
+No necesitas construir manualmente las solicitudes de Google Pay, administrar las claves criptográficas de Pay-me ni descifrar las credenciales de pago.
+
+## Método de autenticación admitido
+
+La integración actual utiliza:
+
+```javascript
+allowedAuthMethods: ["PAN_ONLY"]
+```
+
+| Método | Estado |
+| --- | --- |
+| `PAN_ONLY` | Soportado |
+| `CRYPTOGRAM_3DS` | No soportado actualmente |
+
+## Marcas admitidas
+
+Actualmente se admiten las siguientes marcas:
+
+```javascript
+allowedCardNetworks: [
+  "VISA",
+  "MASTERCARD"
+]
+```
+
+## Configuración del gateway
+
+Pay-me se encuentra integrado con Google Pay mediante el modelo `PAYMENT_GATEWAY`.
+
+La configuración utilizada por Flex sigue la siguiente estructura:
+
+```javascript
+tokenizationSpecification: {
+  type: "PAYMENT_GATEWAY",
+  parameters: {
+    gateway: "alignet",
+    gatewayMerchantId: "<identificador-del-comercio>"
+  }
+}
+```
+
+### gateway
+
+Identifica al gateway encargado de procesar la información de pago.
+
+```text
+alignet
+```
+
+Este valor es administrado automáticamente por Flex.
+
+### gatewayMerchantId
+
+Identifica de forma única al comercio dentro de Pay-me.
+
+```text
+<identificador-del-comercio>
+```
+
+Pay-me asigna y administra este identificador de acuerdo con la configuración del comercio.
+
+<Info>
+  Cuando utilizas Checkout Web Flex, no necesitas enviar manualmente `gateway` ni `gatewayMerchantId`. Flex administra esta configuración durante el proceso de pago.
+</Info>
+
+## Datos de facturación
+
+La información de facturación solicitada durante el flujo de Google Pay depende de la configuración definida para Checkout Web Flex.
+
+<Note>
+  Antes de publicar esta sección, valida internamente si Pay-me requiere información de dirección de facturación para el procesamiento de Google Pay.
+</Note>
+
+## Lineamientos de uso
+
+Al utilizar Google Pay debes cumplir con las políticas y condiciones establecidas por Google.
+
+<CardGroup cols={2}>
+  <Card title="Lineamientos de marca" icon="palette" href="https://developers.google.com/pay/api/web/guides/brand-guidelines">
+    Conoce los lineamientos oficiales para el uso y presentación de Google Pay en Web.
+  </Card>
+
+  <Card title="Documentación para Web" icon="book-open" href="https://developers.google.com/pay/api/web/overview">
+    Consulta la documentación oficial de Google Pay API for Web.
+  </Card>
+</CardGroup>
+
+## Siguiente paso
+
+<Card title="Flujo de pago" icon="arrow-right" href="/pagos-virtuales/checkout-web/google-pay/flujo-de-pago">
+  Conoce cómo se procesa una transacción desde que el cliente selecciona Google Pay hasta que Flex devuelve el resultado.
+</Card>

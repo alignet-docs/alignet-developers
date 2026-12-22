@@ -116,7 +116,21 @@
                                   "checkout-web/flex/funcionalidad-debito-automatica"
                                 ]
                               },
-                              "pagos/datos-de-prueba"
+                              "pagos/datos-de-prueba",
+                              {
+                                "group": "Métodos de pago",
+                                "pages": [
+                                  {
+                                    "group": "Google Pay™",
+                                    "pages": [
+                                      "checkout-web/flex/metodos-de-pago/google-pay/introduccion",
+                                      "habilitacion-y-configuracion",
+                                      "flujo-de-pago",
+                                      "pruebas-y-produccion"
+                                    ]
+                                  }
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -304,10 +318,10 @@
                           "command-center/acceso",
                           "command-center/dashboard",
                           "command-center/transacciones",
+                          "command-center/payfiles",
                           "command-center/comercios",
-                          "command-center/entidades",
-                          "command-center/catalogos",
-                          "command-center/usuarios-y-roles"
+                          "command-center/usuarios-y-roles",
+                          "command-center/roles"
                         ]
                       },
                       {
@@ -1162,6 +1176,58 @@
     {
       "source": "/en/sdk/v2.0/iOS",
       "destination": "/sdk-mobile/ios/introduccion"
+    },
+    {
+      "source": "/en/sdk/v2.1.1/Android/inicializar-pay-me-sdk-android",
+      "destination": "/sdk-mobile/android/flujo-de-cobro/inicializar-pay-me-sdk-android"
+    },
+    {
+      "source": "/en/sdk/v2.1.1/iOS/integracion-de-pay-me-sdk-en-proyecto-ios",
+      "destination": "/sdk-mobile/ios/instalacion"
+    },
+    {
+      "source": "/en/sdk/v2.0/Android/integracion-de-pay-me-sdk-en-proyecto-android",
+      "destination": "/sdk-mobile/android/instalacion"
+    },
+    {
+      "source": "/en/sdk/v2.1/Android/android",
+      "destination": "/sdk-mobile/android/introduccion"
+    },
+    {
+      "source": "/en/api-orquestador/Working-version/ecommerce-card-payment",
+      "destination": "/payin/autorizacion-tarjeta"
+    },
+    {
+      "source": "/dashboard-metrix/Working-version/operaciones",
+      "destination": "/dashboard/consulta-operaciones"
+    },
+    {
+      "source": "/es/sdk/v3.2/Android/v3",
+      "destination": "/sdk-mobile/android/introduccion"
+    },
+    {
+      "source": "/pay-me-api-orquestador/v2/api-de-consulta-con-transferencia-bancaria",
+      "destination": "/payin/consulta-transferencia-bancaria"
+    },
+    {
+      "source": "/es/sdk/v3.2/Android/parametros-de-entrada-y-salida-de-pay-me-sdk-andro",
+      "destination": "/sdk-mobile/android/flujo-de-cobro/parametros-de-pay-me-sdk-android"
+    },
+    {
+      "source": "/es/api-orquestador/v2/payin",
+      "destination": "/payin/introduccion"
+    },
+    {
+      "source": "/en/sdk/v2.1.1/Android/introduccion",
+      "destination": "/sdk-mobile/android/introduccion"
+    },
+    {
+      "source": "/en/sdk/v2.0/Android/v-2-0",
+      "destination": "/sdk-mobile/android/introduccion"
+    },
+    {
+      "source": "/en/sdk/v2.1.1/iOS/parametros-de-entrada-y-salida-de-pay-me-sdk-ios",
+      "destination": "/sdk-mobile/ios/flujo-de-cobro/parametros-de-pay-me-sdk-ios"
     }
   ],
   "logo": {
@@ -1174,5 +1240,3 @@
   },
   "favicon": "/payme-favicon.svg"
 }
-
-

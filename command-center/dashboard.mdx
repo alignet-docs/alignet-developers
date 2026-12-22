@@ -1,68 +1,93 @@
 ---
 title: "Dashboard ejecutivo"
-description: "Selecciona un período y consulta las vistas de seguimiento de la operación."
+description: "Consulta los indicadores de tu operación, compara períodos e identifica patrones y concentración por comercio."
 icon: "chart-line"
 ---
 
-<div className="pm-cc-guide-rail not-prose"><a href="/command-center/introduccion">← Guía de Command Center</a><span>02 / DASHBOARD EJECUTIVO</span></div>
+El **Dashboard ejecutivo** reúne una visión de la actividad transaccional. Empieza por revisar el período y la entidad indicada en **Viendo**: ese contexto da sentido a las cifras.
 
-El tablero reúne información de la operación. Antes de interpretar los resultados, comprueba el período y la organización que muestra el contexto del dashboard.
+## Preparar la consulta
 
-## Elegir un período y moneda
-
-1. Abre **Dashboard ejecutivo**.
+1. Abre **Dashboard ejecutivo** desde el menú lateral.
 2. Selecciona **7 días**, **30 días**, **90 días** o **Personalizado**.
-3. Selecciona **PEN** o **USD** para consultar los importes en la moneda elegida.
-4. Comprueba la organización indicada en **Viendo** y el período de comparación.
-5. Pulsa **Actualizar** para refrescar la información. La cabecera muestra cuándo se actualizó.
+3. Revisa la entidad y el tipo de entidad que aparecen junto a **Viendo**.
+4. Lee el intervalo anterior utilizado para la comparación.
+5. Selecciona **Actualizar** cuando necesites solicitar datos actualizados.
 
-Usa los accesos **Resumen**, **Evolución**, **Patrón semanal**, **Comercios** y **Estrategia** para recorrer el tablero.
+![Dashboard ejecutivo con período de 90 días, entidad consultada e indicadores del resumen](/images/command-center/guia-2026/dashboard-resumen.png)
 
-## Interpretar el resumen
+La navegación interna permite recorrer **Resumen**, **Evolución**, **Patrón semanal**, **Comercios** y **Estrategia**.
 
-| Indicador | Qué representa |
+<Note>
+Las cifras de las imágenes son ejemplos para explicar la lectura del tablero.
+</Note>
+
+## Leer el resumen
+
+| Indicador | Qué revisar |
 | --- | --- |
-| Operaciones | Total de operaciones del período, independientemente de su resultado. |
-| Monto procesado | Monto de operaciones aprobadas en la moneda seleccionada. No incluye comisiones. |
-| Aprobación | Operaciones aprobadas sobre las que ya tienen resultado; excluye las que siguen en curso. |
-| Ticket promedio | Monto aprobado dividido entre el número de operaciones aprobadas, en la moneda seleccionada. |
-| Rechazo | Operaciones rechazadas sobre las que ya tienen resultado. |
-| Reverso | Operaciones reversadas sobre las que ya tienen resultado. |
-| Monto reversado | Monto de operaciones reversadas en la moneda seleccionada. |
+| Operaciones | Cantidad de operaciones del período. |
+| Monto procesado | Importe presentado por el dashboard para el contexto consultado. |
+| Aprobación | Porcentaje de aprobación mostrado. |
+| Ticket promedio | Importe promedio mostrado por el dashboard. |
+| Rechazo | Porcentaje de rechazo mostrado. |
+| Reverso | Indicador de operaciones reversadas. |
+| Monto reversado | Importe correspondiente a reversos. |
 
-Las tarjetas muestran el valor actual y, cuando existe una base de comparación, su variación frente al período anterior. **pp** significa puntos porcentuales. Una base anterior muy pequeña puede producir una variación porcentual elevada. **Sin base de comparación** indica que no se presenta una variación porcentual calculable.
+Utiliza los iconos de información de los indicadores para consultar su explicación en la plataforma. Revisa también **Antes** y los mensajes de comparación.
+
+- **Sin base de comparación**: no interpretes este mensaje como una variación de 0 %.
+- **—**: no se presenta una cifra; no lo sustituyas automáticamente por cero.
+- **Sin montos procesados en el período**: en el ejemplo hay operaciones registradas, pero no se presenta un monto procesado.
 
 ## Explorar la evolución
 
-1. Selecciona la métrica **Operaciones**, **Monto** o **Aprobación**.
-2. Elige **Todo el rango**, **Última semana**, **Primera mitad** o **Segunda mitad**.
-3. Activa **Comparar con período anterior** cuando necesites contrastar ambos períodos.
-4. Revisa los valores del período actual, anterior y su variación. Utiliza **Restablecer** para recuperar la vista inicial.
+En **Evolución transaccional** puedes seleccionar la métrica **Operaciones**, **Monto** o **Aprobación** y consultar cómo cambia a lo largo del período.
 
-El gráfico señala máximos, mínimos y **hoy (parcial)** cuando el día está en curso. El valor parcial todavía puede cambiar. **Ver tabla** permite consultar los datos en formato tabular.
+1. Elige la métrica disponible que quieres revisar.
+2. En **Explorar período**, selecciona **Todo el rango**, **Última semana**, **Primera mitad** o **Segunda mitad**.
+3. Activa **Comparar con período anterior** si necesitas contrastar las series.
+4. Consulta **Período actual**, **Período anterior** y **Variación**.
+5. Examina los puntos del gráfico para ver el detalle por fecha.
 
-## Consultar el patrón semanal
+![Evolución transaccional con selección de métricas, comparación y detalle de un punto del gráfico](/images/command-center/guia-2026/dashboard-evolucion.png)
 
-El **Mapa de calor por hora y día** muestra cantidad de operaciones por día de la semana y hora de Lima. La intensidad del color representa mayor o menor actividad; no representa montos.
+La leyenda distingue el período actual del anterior. El gráfico puede señalar máximos, mínimos y **hoy (parcial)**. Un día parcial no tiene todavía la misma cobertura que un día completo.
 
-Consulta el detalle de cada franja, el **Pico** y la **Menor actividad**. También puedes abrir **Ver tabla**.
+**Restablecer** permite volver a la configuración inicial del gráfico cuando está habilitado. **Ver tabla** ofrece una alternativa para consultar los datos.
 
-## Analizar los comercios
+## Identificar el patrón semanal
 
-En **Ranking de comercios**, selecciona **Top 5**, **Top 10** o **Top 20**. Cada entrada muestra operaciones, aprobación y monto. La vista observada está ordenada por cantidad de operaciones y ofrece el selector **Ordenar por**.
+El **Mapa de calor por hora y día** distribuye las operaciones por día de la semana y franja horaria. La pantalla indica que utiliza **hora de Lima** y mide **cantidad de operaciones, no montos**.
 
-**Concentración por comercio** muestra la participación en cantidad de operaciones y la participación acumulada del **Top 1**, **Top 3** y **Top 5**. Esta distribución no representa montos. Ambas vistas ofrecen **Ver tabla**.
+![Mapa de calor semanal con intensidad por hora, detalle de una franja y resumen de actividad](/images/command-center/guia-2026/dashboard-patron-semanal.png)
 
-## Consultar la estrategia
+- Las filas representan días de la semana y las columnas, franjas horarias.
+- La escala **Menos → Más** permite comparar la cantidad de operaciones entre celdas.
+- El detalle indica día, intervalo, operaciones y porcentaje del total.
+- Las tarjetas inferiores resumen **Pico** y **Menor actividad**.
+- **Ver tabla** permite consultar los datos en forma tabular.
 
-El **Mapa estratégico de comercios** compara los 20 comercios de mayor volumen con un período anterior de igual duración. La vista revisada incluye **Comercios nuevos**, sin base anterior para comparar crecimiento, y **Sin actividad en el período**. La etiqueta de comercios nuevos describe la comparación mostrada; no acredita por sí sola una fecha de alta.
+En el ejemplo, el detalle de **viernes, 11:00–12:00** muestra **3 operaciones**, equivalentes al **33,3 %** del total. No interpretes un color intenso como mayor monto facturado.
 
-**Opportunity Radar** está marcado como **Próximamente**.
+## Revisar los comercios
 
-<Note>
-Las capturas del 10 de noviembre de 2026 muestran indicadores y gráficos cargados. Las definiciones anteriores corresponden a las etiquetas de la interfaz; no se verificaron los cálculos contra la fuente transaccional. Quedan pendientes el selector **Personalizado**, las opciones de **Ordenar por** y la definición de **Aprobación neta**.
-</Note>
+### Ranking de comercios
 
-## Si el tablero sigue cargando
+Selecciona **Top 5**, **Top 10** o **Top 20** para ajustar la cantidad de posiciones del ranking. El selector **Ordenar por** muestra el criterio activo; en la captura es **Operaciones**.
 
-No interpretes los espacios vacíos como valores cero. Revisa la conexión y el período seleccionado. Si el problema persiste, reporta el módulo, la hora y el período al equipo de soporte mediante el canal autorizado, sin adjuntar datos de clientes.
+Cada fila presenta el comercio, la cantidad de operaciones, la aprobación y el monto cuando está disponible. Que selecciones Top 10 no implica que existan diez comercios con actividad: el ejemplo solo muestra cuatro.
+
+### Concentración por comercio
+
+El panel muestra la participación de los comercios en la **cantidad de operaciones**, no en los montos. Consulta los porcentajes **Top 1**, **Top 3** y **Top 5**, y compara el tamaño de los bloques del gráfico.
+
+![Ranking y concentración por comercio con participaciones y cantidad de comercios activos](/images/command-center/guia-2026/dashboard-comercios.png)
+
+En el ejemplo, **Top 3 = 88,9 %** significa que los tres comercios con mayor participación concentran ese porcentaje de operaciones. El aviso lo redondea a **89 %**. No significa que concentren ese porcentaje de ingresos.
+
+El pie del gráfico indica la cantidad de comercios con actividad. Tanto el ranking como la concentración incluyen **Ver tabla**.
+
+## Pasar del resumen al análisis de un caso
+
+Si necesitas investigar un pedido concreto, utiliza [Operaciones](/command-center/transacciones) para revisar sus intentos y su trazabilidad. El dashboard ofrece una vista agregada; el detalle de un intento permite revisar el caso individual.
