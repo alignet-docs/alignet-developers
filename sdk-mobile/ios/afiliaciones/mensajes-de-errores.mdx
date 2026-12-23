@@ -4,14 +4,14 @@ title: "Mensajes de errores de SDK"
 
 ## **Códigos de Error**
 
-Pay-me SDK maneja distintos errores que interrumpen el flujo de afiliacion, estos errores son entregados al comercio y se pueden identificar por el código de error que se encuentra en el parámetro `success`,`resultCode` y` resultMessage` del objeto `PaymeResponse`.
+Pay-me SDK maneja distintos errores que interrumpen el flujo de afiliación, estos errores son entregados al comercio y se pueden identificar por el código de error que se encuentra en el parámetro `success`,`resultCode` y` resultMessage` del objeto `PaymeResponse`.
 
 Abre tabla en pantalla completaAbrir
 
 | **success** | **resultCode** | **resultMessage** | **Descripción** |
 | :-- | :-- | :-- | :-- |
 | **true** | **00** | Se procesó correctamente la petición | La afiliación se realizó o se actualizó con éxito. |
-| **false** | **01** | Ocurrió un error | Petición invalida por error del sistema. |
+| **false** | **01** | Ocurrió un error | Petición inválida por error del sistema. |
 | **false** | **02** | Algunos datos no fueron enviados correctamente | El comercio envió uno o más parámetros inválidos al momento de invocar al SDK de Payme. |
 | **false** | **03** | Comercio no existente | El merchantCode enviado no existe. |
 | **false** | **04** | Comercio requiere configuracion | El Comercio no tiene habilitado los métodos de pago. |

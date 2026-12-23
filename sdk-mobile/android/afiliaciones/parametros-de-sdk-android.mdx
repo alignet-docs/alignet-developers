@@ -16,8 +16,8 @@ Abre tabla en pantalla completaAbrir
 | :-- | :-- | :-- | :-- |
 | action | `PAYMEAffiliationAction` | La acción a ejecutar. Puede ser CREATE o UPDATE <ul><li>`PAYMEAffiliationAction.CREATE`</li><li>`PAYMEAffiliationAction.UPDATE`</li></ul> | SI |
 | affiliationCode | String | Código de afiliación generado por el comercio | SI |
-| affiliation | [Objeto PAYMEAffiliationData](https://docs.pay-me.com/es/sdk/v3.2/Android/afiliaciones-parametros-de-entrada-y-salida-de-pay#PAYMEAffiliationData) | Contiene información de la afiliación. Es obligatorio cuando la acción es CREATE | NO |
-| setting | [Objeto PAYMESettingData](https://docs.pay-me.com/es/sdk/v3.2/Android/afiliaciones-parametros-de-entrada-y-salida-de-pay#PAYMESettingData) | Contiene información de ajuste del comportamiento del formulario de afiliacion | NO |
+| affiliation | [Objeto PAYMEAffiliationData](#objeto-paymeaffiliationdata) | Contiene información de la afiliación. Es obligatorio cuando la acción es CREATE | NO |
+| setting | [Objeto PAYMESettingData](#objeto-paymesettingdata) | Contiene información de ajuste del comportamiento del formulario de afiliación | NO |
 
 #### **Objeto PAYMEAffiliationData**
 
@@ -84,7 +84,7 @@ Abre tabla en pantalla completaAbrir
 | success | Boolean | - | Tiene valor **true **si se realizó el proceso correctamente, **false **si ocurrió algún error durante el procesamiento del pago. | SI |
 | resultCode | String | 2 | Código de resultado del procesamiento. | SI |
 | resultMessage | String | 30 | Texto que describe el resultado del procesamiento. | SI |
-| result | [Objeto PAYMEAffiliationResult](https://docs.pay-me.com/es/sdk/v3.2/Android/afiliaciones-parametros-de-entrada-y-salida-de-pay#PAYMEAffiliationResult) | - | Detalle del resultado de la transacción. | NO |
+| result | [Objeto PAYMEAffiliationResult](#objeto-paymeaffiliationresult) | - | Detalle del resultado de la transacción. | NO |
 
 #### Objeto PAYMEAffiliationResult
 
