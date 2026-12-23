@@ -1,0 +1,122 @@
+---
+title: "API de conciliación por turno"
+description: "Consulta el consolidado y detalle de las transacciones correspondientes a un turno operativo."
+icon: "code"
+---
+
+## Operaciones disponibles
+
+Utiliza la URL base del ambiente configurado en [Autenticación y ambientes](/procesamiento-fisico/alignet-transit/conciliacion/autenticacion-y-ambientes).
+
+| Método | Endpoint | Descripción |
+| --- | --- | --- |
+| POST | `/provias/{shiftId}/{date}` | Consulta por turno y fecha operativa. |
+| POST | `/provias/{shiftId}` | Consulta por turno utilizando la fecha predeterminada. |
+
+## Headers
+
+| Campo | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `Authorization` | String | Sí | Bearer Token generado mediante el servicio de autenticación. |
+| `ALG-API-VERSION` | String | Sí | Versión del API. Valor: `1`. |
+
+## Path parameters
+
+| Campo | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `shiftId` | String | Sí | Identificador exacto del turno operativo registrado por el SPD. |
+| `date` | String | Condicional | Fecha operativa en formato `YYYY-MM-DD`. Obligatoria en la ruta con fecha. |
+
+<Note>
+  Cuando utilizas el endpoint sin fecha, el servicio considera el día anterior (D-1), según la zona horaria `America/Lima`.
+</Note>
+
+## Request body
+
+Las solicitudes no requieren request body.
+
+## Ejemplo de consulta por turno y fecha
+
+```bash
+curl --request POST \
+  --url "https://api.alignet.io/provias/0001D20261222/2026-12-22" \
+  --header "Authorization: Bearer ${ACCESS_TOKEN}" \
+  --header "ALG-API-VERSION: 1"
+```
+
+## Ejemplo de consulta sin fecha
+
+```bash
+curl --request POST \
+  --url "https://api.alignet.io/provias/0001D20261222" \
+  --header "Authorization: Bearer ${ACCESS_TOKEN}" \
+  --header "ALG-API-VERSION: 1"
+```
+
+Los identificadores utilizados en los ejemplos son ilustrativos. Utiliza la URL del ambiente habilitado y el token vigente correspondiente.
+
+## Respuesta del servicio
+
+El servicio devuelve un consolidado del turno y el detalle de las transacciones correspondientes.
+
+### Consolidado transaccional
+
+| Información | Descripción |
+| --- | --- |
+| Cantidad de transacciones | Número total de transacciones correspondientes al turno. |
+| Importe total procesado | Importe total de las transacciones recuperadas. |
+| Importe total de peaje | Importe consolidado correspondiente al peaje. |
+| Importe total de detracción | Importe consolidado correspondiente a la detracción. |
+
+### Detalle transaccional
+
+| Información | Descripción |
+| --- | --- |
+| Identificador de transacción | Identificador de la transacción en Alignet. |
+| Número de pedido | Referencia de la operación. |
+| Estado | Estado transaccional. |
+| Método de pago | Método utilizado para procesar el pago. |
+| Moneda | Moneda de la operación. |
+| Importe | Importe original registrado en céntimos. |
+| `tollData` | Información operativa asociada al peaje. |
+
+### Datos de peaje — tollData
+
+La información operativa del peaje comprende:
+
+- Identificador de turno.
+- Punto de peaje.
+- Vía.
+- Operador.
+- Fecha y hora de operación.
+- Importe de peaje.
+- Importe de detracción.
+
+### Consideraciones de la respuesta
+
+La respuesta contiene los importes originales registrados expresados en céntimos. No realices conversiones ni modificaciones sobre los valores devueltos sin considerar las reglas de negocio correspondientes.
+
+{/* TODO interno: completar los nombres exactos de los campos y el ejemplo completo de respuesta transaccional cuando se disponga del JSON real del API. */}
+
+## Reglas de consulta
+
+- Estados considerados: `AUTORIZADO` y `LIQUIDADO`.
+- Canal: `POS`.
+- Métodos de pago: `CARD`, `CARD_PRESENT` y `QR`.
+- Identificador de turno exacto.
+- Fecha operativa no futura.
+- Zona horaria: `America/Lima`.
+- La ventana de búsqueda contempla desde el día anterior hasta el día siguiente de la fecha operativa para incluir operaciones que atraviesan la medianoche.
+- Acceso restringido a los comercios asociados al Client ID.
+- No requiere paginación por parte del SPD.
+- El servicio devuelve un error cuando no puede garantizar una recuperación completa del turno.
+
+## Consideraciones para el integrador
+
+- Utiliza el identificador de turno registrado durante el procesamiento del pago.
+- Valida que la fecha operativa corresponda al turno solicitado.
+- No interpretes una consulta sin resultados como un error de conectividad.
+- Verifica la respuesta y los importes antes de completar el proceso de conciliación.
+- Evita consultas concurrentes innecesarias.
+
+Consulta [Respuestas y códigos de error](/procesamiento-fisico/alignet-transit/conciliacion/respuestas-y-codigos) para gestionar consultas sin resultados y excepciones.

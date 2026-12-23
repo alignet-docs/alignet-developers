@@ -1,0 +1,53 @@
+---
+title: "Pruebas de integración"
+description: "Valida el consumo del API de conciliación antes de su habilitación en producción."
+icon: "flask-vial"
+---
+
+## Configuración de Postman
+
+Define las siguientes variables para el ambiente de pruebas:
+
+| Variable | Descripción |
+| --- | --- |
+| `base_url` | URL base del ambiente. |
+| `cognito_domain` | Dominio configurable del servicio de autenticación proporcionado durante la habilitación. |
+| `client_id` | Identificador asignado. |
+| `client_secret` | Credencial secreta asignada. |
+| `scope` | `metrix-external/provias-shift.read` |
+| `access_token` | Token generado. |
+| `api_version` | `1` |
+| `shiftId` | Identificador del turno. |
+| `date` | Fecha operativa. |
+
+Utiliza la configuración de [Autenticación y ambientes](/procesamiento-fisico/alignet-transit/conciliacion/autenticacion-y-ambientes) para generar el token y las solicitudes del [API de conciliación por turno](/procesamiento-fisico/alignet-transit/conciliacion/consulta-por-turno) para validar las consultas.
+
+## Casos de prueba
+
+Los siguientes resultados son esperados; registra los resultados obtenidos durante la integración.
+
+| Caso | Resultado esperado |
+| --- | --- |
+| Generar Access Token | HTTP `200` y token vigente. |
+| Consultar turno con fecha | HTTP `200` y datos correspondientes al turno. |
+| Consultar turno sin fecha | HTTP `200` utilizando D-1. |
+| Consultar diferentes unidades autorizadas | Acceso a los turnos de los comercios asociados. |
+| Consultar turno sin resultados | HTTP `200` con `totalRecords` igual a `0`. |
+| Consultar con fecha futura | HTTP `400`. |
+| Consultar con turno inválido | HTTP `400`. |
+| Consultar sin token | HTTP `401`. |
+| Consultar con token inválido | HTTP `401`. |
+| Consultar sin versión | HTTP `400`. |
+| Consultar sin permisos | HTTP `403`. |
+
+## Checklist de certificación
+
+- [ ] Autenticación validada.
+- [ ] Consulta por turno validada.
+- [ ] Consulta por fecha validada.
+- [ ] Validación de importes y cantidades.
+- [ ] Validación de múltiples unidades de peaje.
+- [ ] Validación de turnos que atraviesan medianoche.
+- [ ] Manejo de errores.
+- [ ] Almacenamiento seguro de credenciales.
+- [ ] Validación del proceso de conciliación del SPD.

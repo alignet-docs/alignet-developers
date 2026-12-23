@@ -1,0 +1,46 @@
+---
+title: "Conciliación transaccional"
+sidebarTitle: "Introducción"
+description: "Consulta el consolidado y detalle de las transacciones procesadas mediante Alignet Transit por turno operativo."
+icon: "arrows-rotate"
+---
+
+## Introducción
+
+El API de conciliación transaccional de Alignet Transit permite al SPD de PROVÍAS consultar las transacciones procesadas durante un turno operativo y automatizar sus procesos de control y conciliación de recaudación.
+
+El servicio funciona mediante una integración server-to-server independiente de la comunicación local con los dispositivos PIN Pad.
+
+## Funcionalidades
+
+- Consulta de transacciones por identificador de turno y fecha operativa.
+- Consulta de información de múltiples unidades de peaje autorizadas.
+- Consolidado de la cantidad de transacciones e importes procesados.
+- Detalle de transacciones autorizadas y liquidadas.
+- Desglose de importes de peaje y detracción.
+
+## Flujo de integración
+
+```mermaid
+sequenceDiagram
+    participant SPD as SPD de PROVÍAS
+    participant Auth as Servicio de autenticación
+    participant API as Alignet Transit
+    SPD->>Auth: 1. Solicita un Access Token
+    Auth-->>SPD: 2. Devuelve un Access Token
+    SPD->>API: 3. Consulta la conciliación del turno
+    API->>API: 4. Valida permisos y recupera el turno
+    API-->>SPD: 5. Devuelve el consolidado y detalle transaccional
+```
+
+## Requisitos de integración
+
+- Credenciales de acceso proporcionadas por Alignet.
+- Conectividad HTTPS.
+- Identificador del turno operativo.
+- Fecha operativa, cuando corresponda.
+- Capacidad de consumir servicios REST e interpretar respuestas JSON.
+
+<Card title="Autenticación y ambientes" icon="key" href="/procesamiento-fisico/alignet-transit/conciliacion/autenticacion-y-ambientes">
+  Configura el ambiente y genera el Access Token para consultar la conciliación.
+</Card>

@@ -1,0 +1,40 @@
+---
+title: "Respuestas y códigos de error"
+description: "Interpreta los resultados del API de conciliación y gestiona las posibles excepciones."
+icon: "triangle-exclamation"
+---
+
+## Códigos HTTP
+
+| HTTP | Código o condición | Descripción |
+| --- | --- | --- |
+| 200 | OK | Consulta procesada correctamente. |
+| 400 | `VALIDATION_ERROR` | Parámetros de solicitud inválidos. |
+| 400 | `UNSUPPORTED_API_VERSION` | Versión ausente o no soportada. |
+| 401 | `UNAUTHORIZED` | Token ausente, inválido o expirado. |
+| 403 | `FORBIDDEN` | El cliente no dispone de permisos suficientes. |
+| 429 | Too Many Requests | Se excedió el límite de solicitudes. |
+| 500 | `INTERNAL_ERROR` | Error interno del servicio. |
+| 504 | `UPSTREAM_TIMEOUT` | Tiempo de respuesta excedido. |
+
+## Consultas sin resultados
+
+Una consulta válida puede responder HTTP `200` con `totalRecords` igual a `0` cuando no encuentra transacciones correspondientes al turno solicitado.
+
+En este escenario, verifica el identificador del turno y su fecha operativa.
+
+## Manejo de errores
+
+| Escenario | Acción recomendada |
+| --- | --- |
+| Token expirado | Genera un nuevo Access Token. |
+| Parámetros inválidos | Verifica el formato y la información de la solicitud. |
+| Acceso no autorizado | Valida las credenciales y los permisos asignados. |
+| Versión inválida | Utiliza `ALG-API-VERSION: 1`. |
+| Límite de consumo | Reduce la frecuencia y aplica espera progresiva antes de reintentar. |
+| Error interno o timeout | Reintenta la consulta de manera controlada y escala si persiste. |
+
+## Límites de consumo
+
+- 5 solicitudes por segundo.
+- Ráfaga máxima configurada: 10 solicitudes.

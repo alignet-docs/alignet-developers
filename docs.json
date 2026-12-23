@@ -463,7 +463,7 @@
                 "pages": [
                   {
                     "group": "Pay-me Transit PinPAD",
-                    "public": true,
+                    "public": false,
                     "icon": "road",
                     "pages": [
                       {
@@ -500,6 +500,17 @@
                         "pages": [
                           "procesamiento-fisico/alignet-transit/respuesta-estados-y-codigos",
                           "procesamiento-fisico/alignet-transit/solucion-de-problemas"
+                        ]
+                      },
+                      {
+                        "group": "Conciliación transaccional",
+                        "icon": "arrows-rotate",
+                        "pages": [
+                          "procesamiento-fisico/alignet-transit/conciliacion/introduccion",
+                          "procesamiento-fisico/alignet-transit/conciliacion/autenticacion-y-ambientes",
+                          "procesamiento-fisico/alignet-transit/conciliacion/consulta-por-turno",
+                          "procesamiento-fisico/alignet-transit/conciliacion/respuestas-y-codigos",
+                          "procesamiento-fisico/alignet-transit/conciliacion/pruebas-de-integracion"
                         ]
                       },
                       {

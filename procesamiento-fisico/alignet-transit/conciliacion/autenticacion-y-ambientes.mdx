@@ -1,0 +1,93 @@
+---
+title: "Autenticación y ambientes"
+description: "Configura los ambientes y genera el Access Token requerido para consumir el API de conciliación."
+icon: "key"
+---
+
+## Ambientes
+
+| Ambiente | URL base |
+| --- | --- |
+| Preproducción | `https://api.preprod.alignet.io` |
+| Producción | `https://api.alignet.io` |
+
+Las credenciales son independientes por ambiente y Alignet las proporciona durante el proceso de habilitación. Confirma la habilitación del ambiente correspondiente antes de utilizarlo.
+
+## Credenciales
+
+El servicio utiliza autenticación OAuth 2.0 mediante el flujo Client Credentials.
+
+| Credencial | Descripción |
+| --- | --- |
+| Client ID | Identificador asignado al SPD. |
+| Client Secret | Credencial secreta utilizada para solicitar el Access Token. |
+
+Un mismo Client ID puede acceder a múltiples unidades de peaje previamente asociadas y autorizadas por Alignet. No necesitas enviar el código de comercio en cada solicitud de conciliación.
+
+## Generar Access Token
+
+**Método:** `POST`
+
+**Endpoint:** `https://{auth_domain}/oauth2/token`
+
+El dominio de autenticación es configurable y Alignet lo proporciona durante la habilitación del ambiente correspondiente.
+
+### Autenticación
+
+Utiliza HTTP Basic Auth:
+
+- Username: `client_id`.
+- Password: `client_secret`.
+
+### Content-Type
+
+`application/x-www-form-urlencoded`
+
+### Parámetros
+
+| Campo | Tipo | Obligatorio | Valor |
+| --- | --- | --- | --- |
+| `grant_type` | String | Sí | `client_credentials` |
+| `scope` | String | Sí | `metrix-external/provias-shift.read` |
+
+### Ejemplo de solicitud
+
+Configura `AUTH_DOMAIN`, `CLIENT_ID` y `CLIENT_SECRET` con los valores del ambiente correspondiente.
+
+```bash
+curl --request POST \
+  --url "https://${AUTH_DOMAIN}/oauth2/token" \
+  --user "${CLIENT_ID}:${CLIENT_SECRET}" \
+  --header "Content-Type: application/x-www-form-urlencoded" \
+  --data-urlencode "grant_type=client_credentials" \
+  --data-urlencode "scope=metrix-external/provias-shift.read"
+```
+
+### Ejemplo ilustrativo de respuesta de autenticación
+
+```json
+{
+  "access_token": "ACCESS_TOKEN",
+  "expires_in": 3600,
+  "token_type": "Bearer"
+}
+```
+
+### Uso del Access Token
+
+Envía el token en el header `Authorization` de las solicitudes al [API de conciliación por turno](/procesamiento-fisico/alignet-transit/conciliacion/consulta-por-turno), junto con la versión del API.
+
+```http
+Authorization: Bearer ACCESS_TOKEN
+ALG-API-VERSION: 1
+```
+
+### Consideraciones
+
+- El Access Token tiene una vigencia de 60 minutos.
+- Reutiliza el token mientras permanezca vigente.
+- Solicita un nuevo token cuando corresponda renovar su vigencia.
+
+<Warning>
+  Mantén el Client Secret exclusivamente en el backend del sistema integrador. No expongas credenciales ni tokens en interfaces públicas, repositorios o logs.
+</Warning>
