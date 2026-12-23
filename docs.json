@@ -1135,6 +1135,110 @@
     {
       "source": "/wordpress-woocommerce/metodos-asincronos",
       "destination": "/wordpress-woocommerce/gestion-de-pedidos-y-transacciones"
+    },
+    {
+      "source": "/es/flex/v2/datos-de-prueba",
+      "destination": "/pagos/datos-de-prueba"
+    },
+    {
+      "source": "/es/flex/v2",
+      "destination": "/checkout-web/flex/introduccion"
+    },
+    {
+      "source": "/es/flex/v1",
+      "destination": "/checkout-web/flex/introduccion"
+    },
+    {
+      "source": "/en/flex/Working-version",
+      "destination": "/checkout-web/flex/introduccion"
+    },
+    {
+      "source": "/es/prestashop/v2.2/configuracion",
+      "destination": "/prestashop/configuracion-del-modulo"
+    },
+    {
+      "source": "/en/prestashop/v2.2/configuracion",
+      "destination": "/prestashop/configuracion-del-modulo"
+    },
+    {
+      "source": "/en/prestashop/v2.2/casos-de-prueba",
+      "destination": "/prestashop/pruebas-y-certificacion"
+    },
+    {
+      "source": "/prestashop/v2.2/v-2-2",
+      "destination": "/prestashop/introduccion"
+    },
+    {
+      "source": "/en/prestashop/v2.2/v-2-2",
+      "destination": "/prestashop/introduccion"
+    },
+    {
+      "source": "/en/wordpress-woocommerce/v4.2/test-cases",
+      "destination": "/wordpress-woocommerce/pruebas-y-certificacion"
+    },
+    {
+      "source": "/en/sdk/v2.0/Android",
+      "destination": "/sdk-mobile/android/introduccion"
+    },
+    {
+      "source": "/en/sdk/v2.1/Android/introduccion",
+      "destination": "/sdk-mobile/android/introduccion"
+    },
+    {
+      "source": "/en/sdk/v2.0/iOS",
+      "destination": "/sdk-mobile/ios/introduccion"
+    },
+    {
+      "source": "/en/sdk/v2.1.1/Android/inicializar-pay-me-sdk-android",
+      "destination": "/sdk-mobile/android/flujo-de-cobro/inicializar-pay-me-sdk-android"
+    },
+    {
+      "source": "/en/sdk/v2.1.1/iOS/integracion-de-pay-me-sdk-en-proyecto-ios",
+      "destination": "/sdk-mobile/ios/instalacion"
+    },
+    {
+      "source": "/en/sdk/v2.0/Android/integracion-de-pay-me-sdk-en-proyecto-android",
+      "destination": "/sdk-mobile/android/instalacion"
+    },
+    {
+      "source": "/en/sdk/v2.1/Android/android",
+      "destination": "/sdk-mobile/android/introduccion"
+    },
+    {
+      "source": "/en/api-orquestador/Working-version/ecommerce-card-payment",
+      "destination": "/payin/autorizacion-tarjeta"
+    },
+    {
+      "source": "/dashboard-metrix/Working-version/operaciones",
+      "destination": "/dashboard/consulta-operaciones"
+    },
+    {
+      "source": "/es/sdk/v3.2/Android/v3",
+      "destination": "/sdk-mobile/android/introduccion"
+    },
+    {
+      "source": "/pay-me-api-orquestador/v2/api-de-consulta-con-transferencia-bancaria",
+      "destination": "/payin/consulta-transferencia-bancaria"
+    },
+    {
+      "source": "/es/sdk/v3.2/Android/parametros-de-entrada-y-salida-de-pay-me-sdk-andro",
+      "destination": "/sdk-mobile/android/flujo-de-cobro/parametros-de-pay-me-sdk-android"
+    },
+    {
+      "source": "/es/api-orquestador/v2/payin",
+      "destination": "/payin/introduccion"
+    },
+    {
+      "source": "/en/sdk/v2.1.1/Android/introduccion",
+      "destination": "/sdk-mobile/android/introduccion"
+    },
+    {
+      "source": "/en/sdk/v2.0/Android/v-2-0",
+      "destination": "/sdk-mobile/android/introduccion"
+    },
+    {
+      "source": "/en/sdk/v2.1.1/iOS/parametros-de-entrada-y-salida-de-pay-me-sdk-ios",
+      "destination": "/sdk-mobile/ios/flujo-de-cobro/parametros-de-pay-me-sdk-ios"
     }
   ],
   "logo": {
